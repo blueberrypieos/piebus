@@ -1,0 +1,30 @@
+Source: piebus
+Section: kernel
+Priority: optional
+Maintainer: Maxwell <maxwell@blueberrypieos.com>
+Build-Depends: pietoolchain-host (>= 0.3.2), pietoolchain-sdk (>= 0.3.1),
+ blueberry-pie-os-kernel-dev (>= 12377.121.6+pie11)
+Standards-Version: 4.7.3
+Homepage: https://github.com/blueberrypieos/piebus
+Vcs-Git: https://github.com/blueberrypieos/piebus.git
+Vcs-Browser: https://github.com/blueberrypieos/piebus
+Rules-Requires-Root: no
+
+Package: piebus
+Architecture: darwin-arm64
+Depends: base-files (>= 10), blueberry-pie-os-kernel (>= 12377.121.6+pie11), kext-tools (>= 2),
+ pieboot (>= 0.1.1), corefoundation, iokit, libsystem
+Description: I2C and SPI for the Raspberry Pi 4 and 5
+ piebus.kext drives the BCM2835 I2C and SPI controllers of the
+ Raspberry Pi 4, and the DesignWare ones of the Raspberry Pi 5 and 500.
+ A bus is driven when config.txt turns it on, with dtparam=i2c_arm=on or
+ dtparam=spi=on. libpiebus and the i2cdetect, i2cget, i2cset,
+ i2ctransfer and spitransfer tools reach the buses as i2c-tools and
+ spidev do.
+
+Package: piebus-dev
+Section: libdevel
+Architecture: darwin-arm64
+Depends: piebus (= ${binary:Version})
+Description: I2C and SPI for the Raspberry Pi 4 and 5: development files
+ The headers and pkg-config file for building programs against libpiebus.

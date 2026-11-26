@@ -1,0 +1,12 @@
+# SPDX-License-Identifier: BSD-2-Clause
+# Copyright (c) 2026 The Blueberry Pie OS Authors
+prefix=/usr
+libdir=${prefix}/lib
+includedir=${prefix}/include
+
+Name: piebus
+Description: I2C and SPI from user space (piebus, on IOKit)
+URL: https://blueberrypieos.com/
+Version: 1
+Libs: -L${libdir} -lpiebus
+Cflags: -I${includedir}
