@@ -1,3 +1,11 @@
+piebus (2) blueberry-pie-os; urgency=medium
+
+  * On the Raspberry Pi 4, an I2C message starts only once the controller
+    has finished the previous one. A scan with zero-length writes, such as
+    i2cdetect -q, no longer finds devices that are not there.
+
+ -- Maxwell <maxwell@blueberrypieos.com>  Thu, 26 Nov 2026 20:18:10 +0000
+
 piebus (1) blueberry-pie-os; urgency=medium
 
   * piebus 1
